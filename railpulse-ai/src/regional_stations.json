@@ -1,0 +1,314 @@
+[
+  {
+    "eva_id": 8000105,
+    "name": "Frankfurt(Main)Hbf",
+    "lat": 50.1073,
+    "lon": 8.6632
+  },
+  {
+    "eva_id": 8000107,
+    "name": "Frankfurt(Main)S\u00fcd",
+    "lat": 50.0994,
+    "lon": 8.6758
+  },
+  {
+    "eva_id": 8070003,
+    "name": "Frankfurt Flughafen Fernbf",
+    "lat": 50.0531,
+    "lon": 8.5707
+  },
+  {
+    "eva_id": 8000150,
+    "name": "Hanau Hbf",
+    "lat": 50.1211,
+    "lon": 8.9296
+  },
+  {
+    "eva_id": 8000068,
+    "name": "Darmstadt Hbf",
+    "lat": 49.8725,
+    "lon": 8.6313
+  },
+  {
+    "eva_id": 8000250,
+    "name": "Wiesbaden Hbf",
+    "lat": 50.0718,
+    "lon": 8.2446
+  },
+  {
+    "eva_id": 8000124,
+    "name": "Gie\u00dfen Hbf",
+    "lat": 50.5793,
+    "lon": 8.6644
+  },
+  {
+    "eva_id": 8000130,
+    "name": "Fulda",
+    "lat": 50.5546,
+    "lon": 9.6835
+  },
+  {
+    "eva_id": 8000260,
+    "name": "Marburg(Lahn)",
+    "lat": 50.8197,
+    "lon": 8.7753
+  },
+  {
+    "eva_id": 8000199,
+    "name": "Kassel Hbf",
+    "lat": 51.3183,
+    "lon": 9.4908
+  },
+  {
+    "eva_id": 8000198,
+    "name": "Kassel-Wilhelmsh\u00f6he",
+    "lat": 51.3129,
+    "lon": 9.4475
+  },
+  {
+    "eva_id": 8000200,
+    "name": "Offenbach(Main)Hbf",
+    "lat": 50.0999,
+    "lon": 8.7618
+  },
+  {
+    "eva_id": 8000318,
+    "name": "R\u00fcsselsheim",
+    "lat": 49.9934,
+    "lon": 8.4144
+  },
+  {
+    "eva_id": 8000115,
+    "name": "Friedberg(Hess)",
+    "lat": 50.3341,
+    "lon": 8.7619
+  },
+  {
+    "eva_id": 8000392,
+    "name": "Wetzlar",
+    "lat": 50.5654,
+    "lon": 8.5042
+  },
+  {
+    "eva_id": 8000228,
+    "name": "Limburg(Lahn)",
+    "lat": 50.3831,
+    "lon": 8.0617
+  },
+  {
+    "eva_id": 8000024,
+    "name": "Bad Homburg",
+    "lat": 50.2227,
+    "lon": 8.6212
+  },
+  {
+    "eva_id": 8000036,
+    "name": "Bensheim",
+    "lat": 49.6826,
+    "lon": 8.6148
+  },
+  {
+    "eva_id": 8000157,
+    "name": "Heppenheim(Bergstr)",
+    "lat": 49.6416,
+    "lon": 8.6378
+  },
+  {
+    "eva_id": 8000185,
+    "name": "Korbach Hbf",
+    "lat": 51.2721,
+    "lon": 8.8779
+  },
+  {
+    "eva_id": 8000240,
+    "name": "Mainz Hbf",
+    "lat": 49.9975,
+    "lon": 8.2592
+  },
+  {
+    "eva_id": 8000257,
+    "name": "Worms Hbf",
+    "lat": 49.6347,
+    "lon": 8.3568
+  },
+  {
+    "eva_id": 8000206,
+    "name": "Koblenz Hbf",
+    "lat": 50.3503,
+    "lon": 7.5886
+  },
+  {
+    "eva_id": 8000236,
+    "name": "Ludwigshafen(Rh)Hbf",
+    "lat": 49.4772,
+    "lon": 8.4319
+  },
+  {
+    "eva_id": 8000183,
+    "name": "Kaiserslautern Hbf",
+    "lat": 49.4357,
+    "lon": 7.7689
+  },
+  {
+    "eva_id": 8000344,
+    "name": "Speyer Hbf",
+    "lat": 49.3243,
+    "lon": 8.4278
+  },
+  {
+    "eva_id": 8000276,
+    "name": "Neustadt(Weinstr)Hbf",
+    "lat": 49.3506,
+    "lon": 8.1408
+  },
+  {
+    "eva_id": 8000216,
+    "name": "Landau(Pfalz)Hbf",
+    "lat": 49.1983,
+    "lon": 8.1256
+  },
+  {
+    "eva_id": 8000340,
+    "name": "Saarbr\u00fccken Hbf",
+    "lat": 49.2411,
+    "lon": 6.991
+  },
+  {
+    "eva_id": 8000349,
+    "name": "Trier Hbf",
+    "lat": 49.7569,
+    "lon": 6.6528
+  },
+  {
+    "eva_id": 8000025,
+    "name": "Bad Kreuznach",
+    "lat": 49.8407,
+    "lon": 7.8682
+  },
+  {
+    "eva_id": 8000033,
+    "name": "Bingen(Rhein)Hbf",
+    "lat": 49.9678,
+    "lon": 7.8925
+  },
+  {
+    "eva_id": 8000004,
+    "name": "Andernach",
+    "lat": 50.4353,
+    "lon": 7.4042
+  },
+  {
+    "eva_id": 8000041,
+    "name": "Boppard Hbf",
+    "lat": 50.2289,
+    "lon": 7.5867
+  },
+  {
+    "eva_id": 8000114,
+    "name": "Frankenthal Hbf",
+    "lat": 49.5342,
+    "lon": 8.3524
+  },
+  {
+    "eva_id": 8000128,
+    "name": "Germersheim",
+    "lat": 49.2178,
+    "lon": 8.3694
+  },
+  {
+    "eva_id": 8000171,
+    "name": "Homburg(Saar)Hbf",
+    "lat": 49.3275,
+    "lon": 7.3361
+  },
+  {
+    "eva_id": 8000305,
+    "name": "Pirmasens Hbf",
+    "lat": 49.2064,
+    "lon": 7.6047
+  },
+  {
+    "eva_id": 8000244,
+    "name": "Mannheim Hbf",
+    "lat": 49.4793,
+    "lon": 8.47
+  },
+  {
+    "eva_id": 8000191,
+    "name": "Karlsruhe Hbf",
+    "lat": 48.9937,
+    "lon": 8.4017
+  },
+  {
+    "eva_id": 8000152,
+    "name": "Heidelberg Hbf",
+    "lat": 49.4035,
+    "lon": 8.6756
+  },
+  {
+    "eva_id": 8000096,
+    "name": "Stuttgart Hbf",
+    "lat": 48.7841,
+    "lon": 9.1816
+  },
+  {
+    "eva_id": 8000142,
+    "name": "Heilbronn Hbf",
+    "lat": 49.1428,
+    "lon": 9.2081
+  },
+  {
+    "eva_id": 8000309,
+    "name": "Pforzheim Hbf",
+    "lat": 48.8928,
+    "lon": 8.7031
+  },
+  {
+    "eva_id": 8000050,
+    "name": "Bruchsal",
+    "lat": 49.1247,
+    "lon": 8.5878
+  },
+  {
+    "eva_id": 8000326,
+    "name": "Schwetzingen",
+    "lat": 49.3878,
+    "lon": 8.5722
+  },
+  {
+    "eva_id": 8000384,
+    "name": "Weinheim(Bergstr)Hbf",
+    "lat": 49.5528,
+    "lon": 8.6653
+  },
+  {
+    "eva_id": 8000013,
+    "name": "Aschaffenburg Hbf",
+    "lat": 49.9803,
+    "lon": 9.1434
+  },
+  {
+    "eva_id": 8000390,
+    "name": "W\u00fcrzburg Hbf",
+    "lat": 49.8017,
+    "lon": 9.9353
+  },
+  {
+    "eva_id": 8000207,
+    "name": "K\u00f6ln Hbf",
+    "lat": 50.943,
+    "lon": 6.9589
+  },
+  {
+    "eva_id": 8000085,
+    "name": "D\u00fcsseldorf Hbf",
+    "lat": 51.2201,
+    "lon": 6.7942
+  },
+  {
+    "eva_id": 8000261,
+    "name": "M\u00fcnchen Hbf",
+    "lat": 48.1402,
+    "lon": 11.5583
+  }
+]

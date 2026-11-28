@@ -1,5 +1,7 @@
+import regionalStations from './regional_stations.json'
+
 // Toggle: set VITE_USE_REAL_API=true (e.g. in .env) to call the FastAPI backend.
-export const USE_REAL_API = import.meta.env.VITE_USE_REAL_API === 'true'
+export const USE_REAL_API = import.meta.env.VITE_USE_REAL_API !== 'false'
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:8001'
 
 export const getAuthHeaders = () => {
@@ -22,6 +24,7 @@ export const STATIONS = [
   { eva_id: 8000124, name: 'Gießen Hbf', lat: 50.5793, lon: 8.6644 },
   { eva_id: 8000257, name: 'Worms Hbf', lat: 49.6347, lon: 8.3568 },
 ]
+export const REGIONAL_STATIONS = regionalStations
 const PAIRS = [[0,7],[7,1],[1,5],[5,7],[7,4],[0,4],[0,3],[3,6],[0,8],[4,2],[4,9],[9,2],[1,9],[4,6],[3,8],[1,4],[0,6]]
 const MOCK_DELAYS = [[.005,.006,.006],[3.46,3.65,3.55],[2.4,2.7,2.5],[1.1,1.3,1.2],[1.9,2.2,2.1],[2.1,2.3,2.2],[.8,.9,.9],[1.4,1.6,1.5],[.4,.5,.5],[2.8,3.1,2.9]]
 const j = (v) => Math.max(0, +(v + (Math.random() - 0.5) * 0.3).toFixed(3))
@@ -67,12 +70,49 @@ const MOCK_CONNECTIONS = [
 
 const mock = {
   health: async () => ({ status: 'ok', model_loaded: true, gpu: true, vram: '0.21 MB' }),
-  topology: async () => ({
-    stations: STATIONS,
-    edges: PAIRS.flatMap(([a, b]) => [[STATIONS[a].eva_id, STATIONS[b].eva_id], [STATIONS[b].eva_id, STATIONS[a].eva_id]]),
-  }),
-  predict: async () => STATIONS.map((s, i) => ({ eva_id: s.eva_id, name: s.name,
-    delay_15m: j(MOCK_DELAYS[i][0]), delay_30m: j(MOCK_DELAYS[i][1]), delay_60m: j(MOCK_DELAYS[i][2]) })),
+  topology: async (scale = 'core') => {
+    if (scale === 'regional') {
+      const edges = []
+      for (let i = 0; i < REGIONAL_STATIONS.length; i++) {
+        const s1 = REGIONAL_STATIONS[i]
+        const sorted = REGIONAL_STATIONS
+          .map((s2, idx) => ({ idx, dist: Math.hypot(s1.lat - s2.lat, s1.lon - s2.lon) }))
+          .filter(item => item.idx !== i)
+          .sort((a, b) => a.dist - b.dist)
+        for (let k = 0; k < 3; k++) {
+          edges.push([s1.eva_id, REGIONAL_STATIONS[sorted[k].idx].eva_id])
+        }
+      }
+      return {
+        stations: REGIONAL_STATIONS,
+        edges,
+      }
+    }
+    return {
+      stations: STATIONS,
+      edges: PAIRS.flatMap(([a, b]) => [[STATIONS[a].eva_id, STATIONS[b].eva_id], [STATIONS[b].eva_id, STATIONS[a].eva_id]]),
+    }
+  },
+  predict: async (scale = 'core') => {
+    const list = scale === 'regional' ? REGIONAL_STATIONS : STATIONS
+    return list.map((s, i) => {
+      const baseDelay = MOCK_DELAYS[i % MOCK_DELAYS.length]
+      const offset = (s.eva_id % 5) * 0.25
+      return {
+        eva_id: s.eva_id,
+        name: s.name,
+        delay_15m: j(baseDelay[0] + offset),
+        delay_30m: j(baseDelay[1] + offset),
+        delay_60m: j(baseDelay[2] + offset),
+        confidence_interval_min: {
+          '15m': [+(baseDelay[0] * 0.7).toFixed(2), +(baseDelay[0] * 1.4).toFixed(2)],
+          '30m': [+(baseDelay[1] * 0.7).toFixed(2), +(baseDelay[1] * 1.4).toFixed(2)],
+          '60m': [+(baseDelay[2] * 0.7).toFixed(2), +(baseDelay[2] * 1.4).toFixed(2)],
+        },
+        margin_min: { '15m': 0.8, '30m': 0.9, '60m': 1.1 },
+      }
+    })
+  },
   passengerConnections: async () => MOCK_CONNECTIONS,
   simulateDisruption: async ({ eva_id, injected_delay_min }) => {
     const shock = Number(injected_delay_min) || 25.0
@@ -139,8 +179,8 @@ const real = {
       }))
       .catch(() => mock.topology()),
 
-  predict: () =>
-    fetch(`${BASE}/api/v1/predict/corridor`, { headers: getAuthHeaders() })
+  predict: (scale = 'core') =>
+    fetch(`${BASE}/api/v1/predict/corridor?scale=${scale}`, { headers: getAuthHeaders() })
       .then((r) => r.json())
       .then((arr) =>
         arr.map((p) => ({
@@ -155,7 +195,7 @@ const real = {
           edge_attributions: p.edge_attributions,
         }))
       )
-      .catch(() => mock.predict()),
+      .catch(() => mock.predict(scale)),
 
   predictStation: (eva_id) =>
     fetch(`${BASE}/api/v1/predict/station`, {

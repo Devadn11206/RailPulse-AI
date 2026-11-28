@@ -114,7 +114,7 @@ export default function App() {
     const load = async () => {
       try {
         const [p, c] = await Promise.all([
-          api.predict(),
+          api.predict(scale),
           api.passengerConnections ? api.passengerConnections() : Promise.resolve([]),
         ])
         if (alive) {
@@ -191,7 +191,14 @@ export default function App() {
   }, [preds])
 
   const worst = useMemo(() => [...preds].sort((a, b) => b.delay_60m - a.delay_60m)[0], [preds])
-  const sel = preds.find((p) => p.eva_id === selectedId)
+  const sel = preds.find((p) => p.eva_id === selectedId) || preds[0] || null
+
+  // Keep selectedId valid if current selection is not in active predictions list
+  useEffect(() => {
+    if (preds.length > 0 && !preds.some((p) => p.eva_id === selectedId)) {
+      setSelectedId(preds[0].eva_id)
+    }
+  }, [preds, selectedId])
 
   if (!topo || !stats) return <div className="p-8 text-slate-400">Loading corridor…</div>
 
@@ -244,12 +251,20 @@ export default function App() {
           </Panel>
 
           <Panel title={`Delay forecast & XAI: ${sel ? shortName(sel.name) : ''}`}>
-            {sel && (
+            {sel ? (
               <DelayForecastChart
-                pred={selectedStationDetail || sel}
+                pred={
+                  selectedStationDetail && selectedStationDetail.eva_id === sel.eva_id
+                    ? selectedStationDetail
+                    : sel
+                }
                 simulatedDirective={simulatedDirective}
                 onClearMitigation={() => setSimulatedDirective(null)}
               />
+            ) : (
+              <div className="py-8 text-center text-xs text-slate-400">
+                Select a station on the map or list to view delay forecast and XAI attribution.
+              </div>
             )}
           </Panel>
 
